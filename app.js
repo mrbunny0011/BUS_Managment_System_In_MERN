@@ -222,4 +222,6 @@ app.get("/logout",(req,res)=>{
     res.redirect("/loginUser");
 })
 
-app.listen(3000);
+app.listen(3000,()=>{
+    console.log("My Server is Running ......!");
+});
