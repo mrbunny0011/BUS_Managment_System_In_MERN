@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+            }
+            html,body{
+                height: 100%;
+                width: 100%;
+                color: white;
+                
+            
+            }
+            form{
+                margin: 20px;
+            }
+            .input{
+                color: white;
+                padding: 5px 7px;
+                background-color:rgba(49, 48, 48, 0.753);
+                outline: none;
+                border: 1px solid rgb(86, 85, 85);
+                border-radius: 5px;
+                font-size: medium;
+                margin: 5px;
+            }
+            #btn{
+                padding: 3px 4px ;
+                background-color: rgb(35, 128, 186);
+                color: white;
+                border: none;
+                outline: none;
+                border-radius: 2px;
+                font-size: medium;
+                cursor: pointer;
+
+            }
+            h1{
+                margin: 20px;
+            }
+
+            .show{
+                padding: 10px 15px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+
+            }
+
+            .show .bus{
+                padding: 10px;
+                width: 340px;
+                width: 100%;
+                background-color: rgba(0, 0, 0,0.6);
+                border: 1px solid gray;
+                border-radius: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 7px;
+                margin-top: 10px;
+
+
+            }
+            .btn{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            
+            }
+            .btn a{
+                text-decoration: none;
+                color: orange;
+            }
+            span{
+                color: white;
+            }
+            img{
+                position:fixed;
+                height: 100%;
+                width: 100%;
+                z-index: -1 ;
+                
+            }
+            h2{
+                font-size: 34px;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            }
+            h4{
+                font-size: 20px;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        
+            }
+        </style>
+</head>
+<body>
+    <!-- <img src="/img/backbus.jpg" alt=""> -->
+     <img src="/img/back.jpg" alt="pic">
+    <a href="/bus" style="text-decoration: none; color: orange; margin: 10px;">Back</a>
+    <h1>Station Details of <span style="color: orange;"><%= bus.name %></span></h1>
+    <div class="show">
+    
+        <% if(bus.stationId.length > 0){ %>
+            <% bus.stationId.forEach((station)=>{ %>
+    
+                <div class="bus">
+                    <h2 style="color: rgb(3, 195, 3); "><%=station.name %></h2>
+                    <h4 style="color: rgba(12, 254, 141, 0.949);">First Time :<span><%= station.arrival %></span>  And Second Time:<span><%= station.departure %></span></h3>
+
+                </div>
+    
+                
+    
+                <% }) %>
+        
+        <% }else{%>
+            <h3 style="color: rgb(182, 180, 180);">There are no any station for this Bus</h3>
+            <% }%>
+    
+    </div>
+    
+    
+
+
+
+
+
+
+</body>
+</html>

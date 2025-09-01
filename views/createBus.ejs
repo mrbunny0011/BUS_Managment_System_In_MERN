@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+            }
+            html,body{
+                height: 100%;
+                width: 100%;
+                color: white;
+                background-color: rgb(15, 15, 15);
+            }
+            form{
+                margin: 20px;
+            }
+            .input{
+                color: white;
+                padding: 5px 7px;
+                background-color:rgba(49, 48, 48, 0.753);
+                outline: none;
+                border: 1px solid rgb(86, 85, 85);
+                border-radius: 5px;
+                font-size: medium;
+                margin: 5px;
+            }
+            #btn{
+                padding: 3px 4px ;
+                background-color: rgb(35, 128, 186);
+                color: white;
+                border: none;
+                outline: none;
+                border-radius: 2px;
+                font-size: medium;
+                cursor: pointer;
+
+            }
+            h1{
+                margin: 20px;
+            }
+
+            .show{
+                padding: 10px 15px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+
+            }
+
+            .show .bus{
+                padding: 10px;
+                width: 300px;
+                background-color: rgb(35, 35, 35);
+                border: 1px solid gray;
+                border-radius: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 7px;
+                margin-top: 10px;
+
+
+            }
+            .btn{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            
+            }
+            .btn a{
+                text-decoration: none;
+                color: orange;
+            }
+        </style>
+</head>
+<body>
+    <a href="/profile" style="text-decoration: none; color: orange;">Back</a>
+    <h1>Add Bus Detailes</h1>
+    <form action="/createbus" method="post">
+        <input type="text" name="name" id="name" placeholder="Bus Name" class="input">
+        <input type="text" name="route" id="route" placeholder="Route Discription" class="input">
+        <input type="number" name="capacity" id="capacity" placeholder="Siting Capacity" class="input">
+        <input type="submit" value="Add Bus" id="btn">
+
+    </form>
+
+
+
+
+    <h2 style="margin: 15px;">Bus Details</h2>
+<div class="show">
+
+    <% if(buses.length > 0){ %>
+        <% buses.forEach((bus)=>{ %>
+
+            <div class="bus">
+                <h2 style="color: rgb(5, 181, 5);"><%=bus.name %></h2>
+                <h4 style="color: gray;"><%= bus.route %></h3>
+                <h4>Number of seat capascity <span style="color: green;"><%= bus.capacity %></span></h4>
+                <div class="btn">
+                    <a href="/addStation/<%=bus._id %>">Add Station </a>
+                    <a href="/delete/<%=bus._id %>"   style="color: red;" id="delete">Delete </a>
+                    <a href="/edit/<%=bus._id %>"  style="color: gray;">Edit</a>
+                </div>
+            </div>
+
+
+            <% }) %>
+    
+    <% }else{%>
+        <h3 style="color: gray;">There are no any Bus</h3>
+        <% }%>
+
+</div>
+
+
+</body>
+</html>
